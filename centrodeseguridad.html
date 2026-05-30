@@ -1,0 +1,77 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Centro de Seguridad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Centro Nacional de Seguridad Digital</h1>
+    <p>Reporte incidentes cibernéticos y solicite ayuda</p>
+</header>
+
+<main style="max-width:900px; margin:auto; padding:20px;">
+
+    <h2>Reportar un Incidente</h2>
+
+    <form>
+
+        <label>Nombre completo:</label>
+        <input type="text" required>
+
+        <label>DPI:</label>
+        <input type="text" maxlength="13" required>
+
+        <label>Tipo de incidente:</label>
+        <select required>
+            <option value="">Seleccionar</option>
+            <option>Cuenta hackeada</option>
+            <option>Estafa digital</option>
+            <option>Phishing</option>
+        </select>
+
+        <label>Describa el problema:</label>
+        <textarea rows="5" required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Enviar Reporte
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <h2>Ó Contactos de Ayuda</h2>
+
+    <div style="background:white; padding:20px; border-radius:10px;">
+
+        <h3>Policía Cibernética</h3>
+        <p>
+            Unidad encargada de delitos informáticos,
+            fraude digital y robo de identidad.
+        </p>
+
+        <h3>Soporte Nacional</h3>
+        <p>
+            Centro de orientación para incidentes
+            tecnológicos y ayuda preventiva.
+        </p>
+
+    </div>
+
+    <br>
+
+    <button onclick="window.location.href='registro.html'">
+        Volver
+    </button>
+
+</main>
+
+</body>
+</html>
+```

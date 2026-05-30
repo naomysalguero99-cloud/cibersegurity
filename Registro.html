@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley Nacional de Identidad y Ciberseguridad Digital de Guatemala</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            color:#333;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        header h1{
+            font-size:30px;
+        }
+
+        nav{
+            background:#00509e;
+            padding:15px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 20px;
+            font-weight:bold;
+        }
+
+        section{
+            padding:40px;
+        }
+
+        .hero{
+            background:white;
+            border-radius:15px;
+            padding:40px;
+            text-align:center;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .hero h2{
+            color:#003366;
+            margin-bottom:15px;
+        }
+
+        .cards{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:30px;
+            justify-content:center;
+        }
+
+        .card{
+            background:white;
+            width:300px;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 0 8px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:scale(1.03);
+        }
+
+        .card h3{
+            color:#00509e;
+            margin-bottom:10px;
+        }
+
+        .registro{
+            background:#003366;
+            color:white;
+            text-align:center;
+            border-radius:15px;
+            padding:35px;
+            margin-top:40px;
+        }
+
+        input, select{
+            width:80%;
+            padding:12px;
+            margin:10px;
+            border-radius:8px;
+            border:none;
+        }
+
+        button{
+            background:#00b894;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#009970;
+        }
+
+        footer{
+            background:#001f3f;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+    </style>
+</head>
+<script>
+
+document.getElementById("formDPI")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let dpi = document.getElementById("dpi").value;
+    let mensaje = document.getElementById("mensaje");
+
+    // 1. Validar que tenga 13 dígitos
+    if(!/^\d{13}$/.test(dpi)){
+        mensaje.innerHTML =
+        "❌ Error: El DPI debe tener exactamente 13 dígitos.";
+        mensaje.style.color = "red";
+        return;
+    }
+
+    // Obtener usuarios guardados
+    let usuarios =
+    JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    // Buscar si el DPI existe
+    let usuarioEncontrado =
+    usuarios.find(usuario => usuario.dpi === dpi);
+
+    // 2. Validar si el DPI está registrado
+    if(!usuarioEncontrado){
+        mensaje.innerHTML =
+        "❌ Error: Este DPI no está registrado.";
+        mensaje.style.color = "red";
+        return;
+    }
+
+    // 3. Si existe, permitir acceso
+    mensaje.innerHTML =
+    "✅ DPI verificado correctamente.";
+    mensaje.style.color = "lightgreen";
+
+    // Redirigir al panel de usuario
+    setTimeout(() => {
+        window.location.href = "usuario.html";
+    }, 1500);
+
+});
+</script>
+<script>
+function irACorreo(){
+
+    // Validación opcional del DPI
+    let dpi = document.getElementById("dpi").value;
+
+    if(dpi.length !== 13){
+        alert("El DPI debe tener 13 dígitos.");
+        return;
+    }
+
+    // Ir a la nueva página
+    window.location.href = "correo.html";
+}
+</script>
+<body>
+
+    <header>
+        <h1>Ley Nacional de Identidad y Ciberseguridad Digital de Guatemala</h1>
+        <p>Plataforma Nacional de Protección Digital Ciudadana y Empresarial</p>
+    </header>
+
+    <nav>
+        </div> 
+<button type="button" onclick="window.location.href='inicio.html'">
+INICIO 
+</button>
+       <button type="button" onclick="window.location.href='cursos.html'">
+CURSOS 
+</button>
+       <button type="button" onclick="window.location.href='empresas.html'">
+EMPRESAS 
+</button>
+       <button type="button" onclick="window.location.href='centrodeseguridad.html'">
+Centro de Seguridad 
+</button>
+    </nav>
+
+    <section>
+        <div class="hero">
+            <h2>Protegiendo la Identidad Digital de Guatemala</h2>
+
+            <p>
+                Plataforma nacional vinculada al DPI y registros empresariales
+                para fortalecer la ciberseguridad, prevenir fraudes digitales,
+                educar obligatoriamente a ciudadanos y empresas y monitorear
+                amenazas cibernéticas.
+            </p>
+
+            <br>
+
+            <button>Verificar Identidad</button>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Identidad Digital DPI</h3>
+                <p>
+                    Cada ciudadano tendrá una identidad digital segura
+                    vinculada a su DPI para reducir fraudes,
+                    suplantación de identidad y estafas.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Educación Obligatoria</h3>
+                <p>
+                    Cursos de ciberseguridad obligatorios para ciudadanos,
+                    empleados y empresarios al activar su cuenta digital.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Registro Automático de Empresas</h3>
+                <p>
+                    Toda empresa registrada quedará automáticamente integrada
+                    al sistema nacional de protección digital.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Monitoreo Preventivo</h3>
+                <p>
+                    Alertas de intentos de fraude, accesos sospechosos
+                    y amenazas cibernéticas en tiempo real.
+                </p>
+            </div>
+
+        </div>
+
+       <div class="registro">
+    <h2>Registro Nacional Digital</h2>
+
+    <form id="formDPI">
+
+        <input 
+            type="text" 
+            id="dpi"
+            placeholder="Ingrese su DPI"
+            maxlength="13"
+            required
+        >
+
+        <select id="tipoCuenta" required>
+            <option value="">
+                Seleccione tipo de cuenta
+            </option>
+            <option>Ciudadano</option>
+            <option>Empresa</option>
+        </select>
+
+        <br>
+
+       <button type="button" onclick="irACorreo()">
+    Activar Identidad Digital
+</button>
+
+        <p id="mensaje"></p>
+
+    </form>
+</div>
+<button onclick="alert('Registro nacional completado con éxito')">
+    Finalizar proceso
+</button>
+    </section>
+
+    <footer>
+        <p>
+            Gobierno de Guatemala | Ley Nacional de Identidad y
+            Ciberseguridad Digital de Guatemala
+        </p>
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Nacional Digital - Guatemala</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef2f7;
+            margin:0;
+            padding:0;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+            width:90%;
+            max-width:600px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#003366;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+        }
+
+        input, select{
+            width:100%;
+            padding:12px;
+            margin-top:5px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            margin-top:20px;
+            padding:12px;
+            background:#00a859;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#008f4c;
+        }
+
+        footer{
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+            color:#666;
+        }
+    </style>
+</head>
+<script>
+
+function registrarUsuario(){
+
+    let dpi =
+    document.getElementById("dpi").value;
+
+    let usuarios =
+    JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    usuarios.push({
+        dpi: dpi
+    });
+
+    localStorage.setItem(
+        "usuarios",
+        JSON.stringify(usuarios)
+    );
+
+    alert("Usuario registrado con éxito");
+}
+
+</script>
+<body>
+
+<header>
+    <h1>Sistema Nacional de Identidad Digital</h1>
+    <p>Registro de Ciudadanos - Guatemala</p>
+</header>
+
+<div class="container">
+
+    <h2>Formulario de Registro</h2>
+
+    <form>
+
+        <!-- DPI -->
+        <label>DPI (13 dígitos)</label>
+        <input 
+            type="text" 
+            maxlength="13" 
+            pattern="[0-9]{13}" 
+            placeholder="Ej: 1234567890123"
+            required
+        >
+
+        <!-- Nombre -->
+        <label>Nombre completo</label>
+        <input 
+            type="text" 
+            placeholder="Ingrese su nombre completo"
+            required
+        >
+
+        <!-- Ubicación -->
+        <label>Ubicación en Guatemala</label>
+        <select required>
+            <option value="">Seleccione una opción</option>
+            <option>Ciudad de Guatemala</option>
+            <option>Alta Verapaz</option>
+            <option>Baja Verapaz</option>
+            <option>Chimaltenango</option>
+            <option>Chiquimula</option>
+            <option>El Progreso</option>
+            <option>Escuintla</option>
+            <option>Guatemala (Departamento)</option>
+            <option>Huehuetenango</option>
+            <option>Izabal</option>
+            <option>Jalapa</option>
+            <option>Jutiapa</option>
+            <option>Petén</option>
+            <option>Quetzaltenango</option>
+            <option>Quiché</option>
+            <option>Retalhuleu</option>
+            <option>Sacatepéquez</option>
+            <option>San Marcos</option>
+            <option>Santa Rosa</option>
+            <option>Sololá</option>
+            <option>Suchitepéquez</option>
+            <option>Totonicapán</option>
+            <option>Zacapa</option>
+        </select>
+
+        <!-- Género -->
+        <label>Género</label>
+        <select required>
+            <option value="">Seleccione su género</option>
+            <option>Masculino</option>
+            <option>Femenino</option>
+        </select>
+
+        <!-- Fecha de nacimiento -->
+        <label>Fecha de nacimiento</label>
+        <input type="date" required>
+
+        <!-- Botón -->
+      </div> 
+<button type="button" onclick="window.location.href='registro.html'">
+Registrar Identidad Digital
+</button>
+
+    </form>
+
+
+<footer>
+    <p>Plataforma Nacional de Identidad y Ciberseguridad Digital - Guatemala</p>
+</footer>
+
+</body>
+</html>

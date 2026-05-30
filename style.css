@@ -1,0 +1,67 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #eef2f7;
+  color: #1c1c1c;
+  text-align: center;
+}
+
+/* Encabezado */
+h1 {
+  background: #0d1b2a;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Formulario */
+form {
+  background: white;
+  width: 350px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+/* Inputs */
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Botón */
+button {
+  width: 100%;
+  padding: 10px;
+  background: #1b263b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #415a77;
+}
+
+/* Links */
+a {
+  color: #1b263b;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Mensaje */
+#mensaje {
+  text-align: center;
+  font-weight: bold;
+}
